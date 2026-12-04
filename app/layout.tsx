@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const title = "Juan Villarreal | Technical Software Video Creator, DevRel & Web3 Growth";
+const description = "DevRel and Web3 growth operator with a software engineering background. Technical videos and developer tutorials on agentic workflows, MCP servers, coding agents and AI developer tools.";
+
 export const metadata: Metadata = {
-  title: "Juan Villarreal | Portfolio",
-  description:
-    "Software engineer & crypto builder — portfolio de Juan Villarreal (xocelot / León de Cripto).",
+  metadataBase: new URL("https://portfolio-xocelot.vercel.app"),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", type: "website", locale: "en_US", siteName: "Juan Villarreal" },
+  twitter: { card: "summary", title, description, creator: "@juancetor" },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
-      <body className="min-h-screen bg-slate-950 text-slate-100 antialiased">
-        {children}
-      </body>
+    <html lang="en">
+      <body>{children}</body>
     </html>
   );
 }
